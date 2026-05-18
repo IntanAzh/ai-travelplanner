@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <span>Travel Planner</span>
+    </div>
+    <a class="nav-link" href="#planner">Mulai Rencana</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Prototype lokal berbasis data nyata</p>
+        <h1>Rancang itinerary cerdas dari minat, cuaca, budget, dan destinasi.</h1>
+        <p class="hero-description">
+          Masukkan kebutuhan perjalananmu, lalu sistem akan menggabungkan data OpenTripMap,
+          OpenWeather, dataset Kaggle CSV, SQLite, dan Gemini untuk membuat planner berbahasa Indonesia.
+        </p>
+      </div>
+    </section>
+
+    <section id="planner" class="planner-layout">
+      <form id="travelForm" class="planner-form">
+        <div class="section-heading">
+          <p class="eyebrow">Form perjalanan</p>
+          <h2>Detail perjalanan</h2>
+        </div>
+
+        <label>
+          Tujuan perjalanan
+          <input type="text" name="destination" placeholder="Contoh: Bandung" required>
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Tanggal mulai
+            <input type="date" name="startDate" required>
+          </label>
+
+          <label>
+            Durasi perjalanan
+            <div class="input-with-unit">
+              <input type="number" name="duration" min="1" placeholder="3" required>
+              <span>hari</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Budget total
+            <div class="input-with-unit prefix">
+              <span>Rp</span>
+              <input type="number" name="budget" min="1" placeholder="3000000" required>
+            </div>
+          </label>
+
+          <label>
+            Jumlah orang
+            <input type="number" name="people" min="1" placeholder="2" required>
+          </label>
+        </div>
+
+        <label>
+          Minat wisata
+          <select name="interests" required>
+            <option value="">Pilih minat wisata</option>
+            <option value="alam">Alam</option>
+            <option value="pantai">Pantai</option>
+            <option value="kuliner">Kuliner</option>
+            <option value="budaya">Budaya</option>
+            <option value="sejarah">Sejarah</option>
+            <option value="rekreasi">Rekreasi</option>
+            <option value="belanja">Belanja</option>
+            <option value="keluarga">Keluarga</option>
+            <option value="petualangan">Petualangan</option>
+            <option value="relaksasi">Relaksasi</option>
+          </select>
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Gaya perjalanan
+            <select name="travelStyle" required>
+              <option value="">Pilih gaya</option>
+              <option value="hemat">Hemat</option>
+              <option value="seimbang">Seimbang</option>
+              <option value="nyaman">Nyaman</option>
+              <option value="petualangan">Petualangan</option>
+              <option value="keluarga">Keluarga</option>
+            </select>
+          </label>
+
+          <label>
+            Transportasi pilihan
+            <select name="transportation" required>
+              <option value="">Pilih transportasi</option>
+              <option value="jalan kaki dan transportasi umum">Jalan kaki + transportasi umum</option>
+              <option value="motor">Motor</option>
+              <option value="mobil pribadi">Mobil pribadi</option>
+              <option value="rental mobil">Rental mobil</option>
+              <option value="campuran">Campuran</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="generateButton" type="submit">
+          <span class="button-text">Generate Travel Planner</span>
+          <span class="button-loader" aria-hidden="true"></span>
+        </button>
+
+        <p id="formMessage" class="form-message"></p>
+      </form>
+
+      <section class="results-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Hasil AI</p>
+          <h2>Rekomendasi perjalanan</h2>
+        </div>
+
+        <div id="sourceStatus" class="source-status" hidden></div>
+
+        <article id="resultOutput" class="result-output empty">
+          Itinerary akan muncul di sini setelah kamu mengisi form dan menekan tombol generate.
+        </article>
+
+        <section id="chatSection" class="chat-section" hidden>
+          <div class="section-heading compact">
+            <p class="eyebrow">Chatbot diskusi</p>
+            <h2>Tanya lanjutan</h2>
+          </div>
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="chatForm" class="chat-form">
+            <input type="text" name="question" placeholder="Contoh: Bisa dibuat lebih hemat?" required>
+            <button id="chatButton" type="submit">Kirim</button>
+          </form>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>
