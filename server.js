@@ -7,6 +7,7 @@ const { initializeDatabase } = require('./src/database/sqliteService');
 const { getPlacesByDestination } = require('./src/services/openTripMapService');
 const { getWeatherForecast } = require('./src/services/openWeatherService');
 const { getRelevantTourismData } = require('./src/services/kaggleDataService');
+const { getRelevantHotelData } = require('./src/services/hotelDataService');
 const { generateWithGemini } = require('./src/services/geminiService');
 const { buildTravelPlanPrompt, buildChatPrompt } = require('./src/utils/promptBuilder');
 
@@ -85,17 +86,19 @@ app.post('/generate-travel-plan', async (req, res) => {
 
   try {
     // Semua sumber data dikumpulkan lebih dulu agar prompt Gemini transparan dan terstruktur.
-    const [openTripMapData, weatherData, kaggleData] = await Promise.all([
+    const [openTripMapData, weatherData, kaggleData, hotelData] = await Promise.all([
       getPlacesByDestination(userInput.destination),
       getWeatherForecast(userInput.destination),
-      getRelevantTourismData(userInput.destination, userInput.interests)
+      getRelevantTourismData(userInput.destination, userInput.interests),
+      getRelevantHotelData(userInput)
     ]);
 
     const prompt = buildTravelPlanPrompt({
       userInput,
       openTripMapData,
       weatherData,
-      kaggleData
+      kaggleData,
+      hotelData
     });
 
     const plan = await generateWithGemini(prompt);
@@ -118,13 +121,20 @@ app.post('/generate-travel-plan', async (req, res) => {
           ok: kaggleData.status.available,
           message: kaggleData.status.message,
           totalPlaces: kaggleData.places.length
+        },
+        hotelSQLite: {
+          ok: hotelData.status.available,
+          message: hotelData.status.message,
+          totalHotels: hotelData.hotels.length,
+          totalPriceSummaries: hotelData.priceSummaries.length
         }
       },
       context: {
         userInput,
         openTripMapData,
         weatherData,
-        kaggleData
+        kaggleData,
+        hotelData
       }
     });
   } catch (error) {

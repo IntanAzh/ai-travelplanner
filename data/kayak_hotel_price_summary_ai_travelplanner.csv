@@ -1,0 +1,7 @@
+﻿destination_city,hotel_records,min_observed_price_idr,average_observed_price_idr,max_observed_price_idr,budget_hotel_count_le_500k,midrange_hotel_count_500k_to_1m,premium_hotel_count_above_1m,source_platform,retrieved_date,usage_note
+Bali,16,967129,2789824,7744792,0,2,14,KAYAK,2026-06-01,Ringkasan dihitung dari record observasi dalam CSV utama; bukan seluruh inventori KAYAK
+Bandung,16,355840,1091332,1988047,2,6,8,KAYAK,2026-06-01,Ringkasan dihitung dari record observasi dalam CSV utama; bukan seluruh inventori KAYAK
+Bogor,16,267081,618202,1430481,9,5,2,KAYAK,2026-06-01,Ringkasan dihitung dari record observasi dalam CSV utama; bukan seluruh inventori KAYAK
+Jakarta,16,508591,1759147,3115596,0,4,12,KAYAK,2026-06-01,Ringkasan dihitung dari record observasi dalam CSV utama; bukan seluruh inventori KAYAK
+Surabaya,16,282619,768878,1868992,7,5,4,KAYAK,2026-06-01,Ringkasan dihitung dari record observasi dalam CSV utama; bukan seluruh inventori KAYAK
+Yogyakarta,16,302976,833061,1387363,3,9,4,KAYAK,2026-06-01,Ringkasan dihitung dari record observasi dalam CSV utama; bukan seluruh inventori KAYAK

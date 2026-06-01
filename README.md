@@ -12,6 +12,7 @@ Project ini tidak memakai login, payment, deploy, atau booking real. Fokusnya ad
 - Data wisata nyata: OpenTripMap API
 - Data cuaca nyata: OpenWeather API
 - Dataset tambahan: Kaggle CSV
+- Dataset hotel: CSV dan XLSX lokal
 - Database lokal: SQLite
 - Environment variable: dotenv
 
@@ -65,7 +66,12 @@ ai-travel-planner/
 ├── data/
 │   ├── tourism_dataset.csv
 │   ├── bali_tourist_destination.csv
-│   └── package_tourism.csv
+│   ├── package_tourism.csv
+│   ├── kayak_hotel_price_summary_ai_travelplanner.csv
+│   ├── kayak_hotel_prices_ai_travelplanner.csv
+│   ├── Hotel_Yogyakarta_Traveloka.csv
+│   ├── data_hotel_lombok_2.csv
+│   └── HotelFinalDataset.xlsx
 ├── database/
 │   └── travel.db
 ├── public/
@@ -137,6 +143,11 @@ Project ini sudah mendukung beberapa file CSV di folder `data/`. File yang saat 
 ```text
 data/bali_tourist_destination.csv
 data/package_tourism.csv
+data/kayak_hotel_price_summary_ai_travelplanner.csv
+data/kayak_hotel_prices_ai_travelplanner.csv
+data/Hotel_Yogyakarta_Traveloka.csv
+data/data_hotel_lombok_2.csv
+data/HotelFinalDataset.xlsx
 ```
 
 File template `data/tourism_dataset.csv` juga tersedia dengan header berikut:
@@ -152,6 +163,27 @@ Untuk dataset Bali, service membaca kolom seperti `nama_tempat_wisata`, `kategor
 Untuk `package_tourism.csv`, service membaca kolom `City` dan `Place_Tourism1` sampai `Place_Tourism5`, lalu menyimpan setiap tempat sebagai data paket wisata di SQLite.
 
 Jika file CSV belum tersedia atau hanya ada template kosong, aplikasi tetap berjalan, tetapi hasil AI akan menampilkan catatan bahwa dataset Kaggle belum tersedia.
+
+## Dataset Hotel
+
+Project membaca dataset hotel dari CSV dan XLSX di folder `data/`, lalu menyimpannya ke SQLite pada tabel hotel. Data ini dipakai untuk menambahkan nama hotel yang direkomendasikan dan kisaran harga hotel pada hasil itinerary.
+
+File hotel yang didukung saat ini:
+
+```text
+data/kayak_hotel_price_summary_ai_travelplanner.csv
+data/kayak_hotel_prices_ai_travelplanner.csv
+data/Hotel_Yogyakarta_Traveloka.csv
+data/data_hotel_lombok_2.csv
+data/HotelFinalDataset.xlsx
+```
+
+Catatan penting:
+
+- Harga hotel berasal dari dataset observasi, bukan harga booking real-time.
+- Harga dapat berubah tergantung tanggal, platform, pajak, promo, dan ketersediaan.
+- Jika kota tujuan tidak ada di dataset hotel, AI akan menjelaskan bahwa data hotel terbatas.
+- Aplikasi tidak melakukan booking hotel.
 
 ## Cara Menjalankan Project
 
@@ -191,12 +223,14 @@ database/travel.db
 - Pengambilan prakiraan cuaca dari OpenWeather.
 - Import dataset Kaggle CSV ke SQLite.
 - Pencarian dataset relevan berdasarkan tujuan dan minat.
+- Rekomendasi nama hotel dan kisaran harga dari dataset hotel lokal.
 - Output AI berisi:
   - Ringkasan perjalanan
   - Analisis kebutuhan user
   - Rekomendasi destinasi
   - Rekomendasi aktivitas
   - Itinerary harian
+  - Rekomendasi hotel dan kisaran harga
   - Estimasi budget
   - Saran berdasarkan cuaca
   - Tips perjalanan
@@ -212,6 +246,7 @@ database/travel.db
 - Data cuaca dari OpenWeather forecast terbatas pada periode yang didukung API.
 - OpenTripMap bisa mengembalikan data terbatas untuk kota tertentu.
 - Dataset Kaggle harus disediakan sendiri dalam `data/tourism_dataset.csv`.
+- Dataset hotel adalah data observasi lokal, bukan inventori penuh hotel dan bukan harga real-time.
 - Jika API key tidak diisi, bagian data terkait akan gagal dan error akan ditampilkan dengan jelas.
 
 ## Cara Testing Manual

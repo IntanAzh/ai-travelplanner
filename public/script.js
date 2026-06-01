@@ -137,15 +137,21 @@ function renderSourceStatus(sources) {
   const items = [
     ['OpenTripMap', sources.openTripMap],
     ['OpenWeather', sources.openWeather],
-    ['Kaggle + SQLite', sources.kaggleSQLite]
+    ['Kaggle + SQLite', sources.kaggleSQLite],
+    ['Hotel + SQLite', sources.hotelSQLite]
   ];
 
   sourceStatus.innerHTML = items
     .map(([label, source]) => {
-      const countText =
-        source.totalPlaces !== undefined
-          ? `${source.totalPlaces} data tempat`
-          : `${source.totalForecastItems || 0} data cuaca`;
+      let countText = `${source.totalForecastItems || 0} data cuaca`;
+
+      if (source.totalPlaces !== undefined) {
+        countText = `${source.totalPlaces} data tempat`;
+      }
+
+      if (source.totalHotels !== undefined) {
+        countText = `${source.totalHotels} hotel, ${source.totalPriceSummaries || 0} ringkasan harga`;
+      }
 
       return `
         <div class="status-item ${source.ok ? 'status-ok' : 'status-warning'}">
