@@ -15,6 +15,45 @@ Project ini tidak memakai login, payment, deploy, atau booking real. Fokusnya ad
 - Database lokal: SQLite
 - Environment variable: dotenv
 
+## Catatan React, shadcn, Tailwind, dan TypeScript
+
+Project aktif saat ini masih memakai HTML, CSS, dan JavaScript biasa di folder `public/`, jadi belum menjalankan React, Tailwind CSS, TypeScript, atau shadcn/ui.
+
+Komponen referensi React sudah disimpan di:
+
+```text
+components/ui/modern-hero-section.tsx
+components/modern-hero-demo.tsx
+lib/utils.ts
+```
+
+Default path komponen shadcn adalah:
+
+```text
+components/ui
+```
+
+Folder ini penting karena import shadcn umumnya memakai pola `@/components/ui/...`. Jika folder komponen berbeda, import alias harus diubah di `tsconfig.json` dan komponen shadcn akan lebih sulit dipakai ulang.
+
+Styles aktif project sekarang ada di:
+
+```text
+public/style.css
+```
+
+Jika ingin migrasi ke React + shadcn + Tailwind + TypeScript, buat project frontend terpisah atau migrasikan frontend dengan perintah seperti:
+
+```bash
+npm create vite@latest frontend -- --template react-ts
+cd frontend
+npm install
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+npx shadcn@latest init
+```
+
+Setelah itu, salin `components/ui/modern-hero-section.tsx`, `components/modern-hero-demo.tsx`, dan `lib/utils.ts` ke project React tersebut. Pastikan alias `@/*` mengarah ke root source yang benar.
+
 ## Struktur Project
 
 ```text

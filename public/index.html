@@ -12,7 +12,7 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark">AI</span>
+      <img class="brand-mark" src="/images/booking.png" alt="Booking" />
       <span>Travel Planner</span>
     </div>
     <a class="nav-link" href="#planner">Mulai Rencana</a>
@@ -21,12 +21,39 @@
   <main>
     <section class="hero">
       <div class="hero-content">
-        <p class="eyebrow">Prototype lokal berbasis data nyata</p>
-        <h1>Rancang itinerary cerdas dari minat, cuaca, budget, dan destinasi.</h1>
+        <p class="eyebrow">Bukan sekadar liburan, ini pengalaman yang dipersonalisasi oleh AI</p>
+        <h1>Rancang itinerary cerdas bersama <span>AI Travel Planner</span></h1>
         <p class="hero-description">
-          Masukkan kebutuhan perjalananmu, lalu sistem akan menggabungkan data OpenTripMap,
-          OpenWeather, dataset Kaggle CSV, SQLite, dan Gemini untuk membuat planner berbahasa Indonesia.
+          Dapatkan rekomendasi destinasi, estimasi biaya, dan jadwal perjalanan yang dipersonalisasi dalam hitungan detik.
         </p>
+        <a class="hero-action" href="#planner">Generate Travel Planner</a>
+      </div>
+
+      <div class="hero-collage" aria-label="Kolase destinasi wisata">
+        <div class="collage-stage">
+          <img class="collage-image collage-main" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=80" alt="Pantai tropis Bali">
+          <img class="collage-image collage-top-left" src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=500&q=80" alt="Traveler menikmati perjalanan">
+          <img class="collage-image collage-top-right" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80" alt="Pemandangan alam hijau">
+          <img class="collage-image collage-bottom-right" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Pantai dan laut biru">
+          <img class="collage-image collage-far-right" src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?auto=format&fit=crop&w=500&q=80" alt="Jalan kota wisata">
+          <img class="collage-image collage-bottom-left" src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=500&q=80" alt="Pura di Bali">
+          <img class="collage-image collage-far-left" src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=500&q=80" alt="Sawah terasering">
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="Statistik fitur travel planner">
+        <div>
+          <strong>1.857+</strong>
+          <span>Data wisata Kaggle</span>
+        </div>
+        <div>
+          <strong>3 API</strong>
+          <span>Gemini, cuaca, destinasi</span>
+        </div>
+        <div>
+          <strong>Realtime</strong>
+          <span>Planner berbasis input user</span>
+        </div>
       </div>
     </section>
 
@@ -35,6 +62,7 @@
         <div class="section-heading">
           <p class="eyebrow">Form perjalanan</p>
           <h2>Detail perjalanan</h2>
+          <p class="form-subtitle">Isi preferensi perjalanan untuk membuat itinerary yang sesuai kebutuhan.</p>
         </div>
 
         <label>
@@ -62,7 +90,7 @@
             Budget total
             <div class="input-with-unit prefix">
               <span>Rp</span>
-              <input type="number" name="budget" min="1" placeholder="3000000" required>
+              <input type="number" name="budget" min="1" placeholder="000" required>
             </div>
           </label>
 
@@ -70,6 +98,13 @@
             Jumlah orang
             <input type="number" name="people" min="1" placeholder="2" required>
           </label>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-section-title">
+          <h3>Preferensi perjalanan</h3>
+          <p>Pilih minat, gaya, dan transportasi utama.</p>
         </div>
 
         <label>
@@ -97,7 +132,6 @@
               <option value="hemat">Hemat</option>
               <option value="seimbang">Seimbang</option>
               <option value="nyaman">Nyaman</option>
-              <option value="petualangan">Petualangan</option>
               <option value="keluarga">Keluarga</option>
             </select>
           </label>
